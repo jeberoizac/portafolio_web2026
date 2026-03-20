@@ -1,0 +1,75 @@
+<header class="header" id="navbar-collapse-toggle">
+    {% with current_url_name=request.resolver_match.url_name %}
+    <!-- Fixed Navigation Starts -->
+    <ul class="icon-menu d-none d-lg-block revealator-slideup revealator-once revealator-delay1">
+        <li class="icon-box {% if current_url_name == 'index' %}active{% endif %}">
+            <i class="fa fa-home"></i>
+            <a href="{% url 'index' %}">
+                <h2>Inicio</h2>
+            </a>
+        </li>
+        <li class="icon-box {% if current_url_name == 'nosotros' %}active{% endif %}">
+            <i class="fa fa-user"></i>
+            <a href="{% url 'nosotros' %}">
+                <h2>Nosotros</h2>
+            </a>
+        </li>
+        <li class="icon-box {% if current_url_name == 'portafolio' %}active{% endif %}">
+            <i class="fa fa-briefcase"></i>
+            <a href="{% url 'portafolio' %}">
+                <h2>Portafolio</h2>
+            </a>
+        </li>
+        <li class="icon-box {% if current_url_name == 'contacto' %}active{% endif %}">
+            <i class="fa fa-envelope-open"></i>
+            <a href="{% url 'contacto' %}">
+                <h2>Contacto</h2>
+            </a>
+        </li>
+        
+    </ul>
+    <!-- Fixed Navigation Ends -->
+    <!-- Mobile Menu Starts -->
+    <nav role="navigation" class="d-block d-lg-none">
+        <div id="menuToggle">
+            <input type="checkbox" />
+            <span></span>
+            <span></span>
+            <span></span>
+            <ul class="list-unstyled" id="menu">
+                <li class="{% if current_url_name == 'index' %}active{% endif %}">
+                    <a href="{% url 'index' %}">
+                        <i class="fa fa-home"></i>
+                        <span>Inicio</span>
+                    </a>
+                </li>
+                <li class="{% if current_url_name == 'nosotros' %}active{% endif %}">
+                    <a href="{% url 'nosotros' %}">
+                        <i class="fa fa-user"></i>
+                        <span>Nosotros</span>
+                    </a>
+                </li>
+                <li class="{% if current_url_name == 'portafolio' %}active{% endif %}">
+                    <a href="{% url 'portafolio' %}">
+                        <i class="fa fa-folder-open"></i>
+                        <span>Portafolio</span>
+                    </a>
+                </li>
+                <li class="{% if current_url_name == 'contacto' %}active{% endif %}">
+                    <a href="{% url 'contacto' %}">
+                        <i class="fa fa-envelope-open"></i>
+                        <span>Contacto</span>
+                    </a>
+                </li>
+                <li class="{% if body_class == 'blog' %}active{% endif %}">
+                    <a href="blog.html">
+                        <i class="fa fa-comments"></i>
+                        <span>Blog</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Mobile Menu Ends -->
+    {% endwith %}
+</header>

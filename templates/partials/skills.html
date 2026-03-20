@@ -1,0 +1,17 @@
+<div class="row">
+    <div class="col-12">
+        <h3 class="text-uppercase pb-4 pb-sm-5 mb-3 mb-sm-0 text-left text-sm-center custom-title ft-wt-600">Mis Habilidades</h3>
+    </div>
+    {% for skill in skills %}
+    <div class="col-6 col-md-3 mb-3 mb-sm-5">
+        <div class="c100 p{{ skill.porcentaje }}">
+            <span>{{ skill.porcentaje }}%</span>
+            <div class="slice">
+                <div class="bar"></div>
+                <div class="fill"></div>
+            </div>
+        </div>
+        <h6 class="text-uppercase open-sans-font text-center mt-2 mt-sm-4">{{ skill.nombre }}</h6>
+    </div>
+    {% endfor %}
+</div>
