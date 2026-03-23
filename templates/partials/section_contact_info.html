@@ -5,30 +5,31 @@
         ideas creativas u oportunidades para ser parte de tus visiones.</p>
     <p class="open-sans-font custom-span-contact position-relative">
         <i class="fa fa-envelope-open position-absolute"></i>
-        <span class="d-block">mail me</span>jeberoizac@mail.com
+        <span class="d-block">mail me </span>{% if professional.email %}{{ professional.email }}{% else %} jeberoizac@mail.com{% endif %}
     </p>
     <p class="open-sans-font custom-span-contact position-relative">
         <i class="fa fa-phone-square position-absolute"></i>
-        <span class="d-block">call me</span>+216 21 184 010
+        
+        <span class="d-block">call me </span>{% if professional.phone %}{{ professional.phone }}{% else %}+218 21 184 010{% endif %}
     </p>
     <ul class="social list-unstyled pt-1 mb-5">
         <li class="facebook">
-            <a title="Facebook" href="#">
+            <a title="Facebook" href="{{ professional.facebook_url|default:'#' }}">
                 <i class="fa fa-facebook"></i>
             </a>
         </li>
         <li class="twitter">
-            <a title="Twitter" href="#">
+            <a title="Twitter" href="{{ professional.twitter_url|default:'#' }}">
                 <i class="fa fa-twitter"></i>
             </a>
         </li>
         <li class="youtube">
-            <a title="Youtube" href="#">
+            <a title="Youtube" href="{{ professional.youtube_url|default:'#' }}">
                 <i class="fa fa-youtube"></i>
             </a>
         </li>
         <li class="dribbble">
-            <a title="Dribbble" href="#">
+            <a title="Dribbble" href="{{ professional.dribbble_url|default:'#' }}">
                 <i class="fa fa-dribbble"></i>
             </a>
         </li>
